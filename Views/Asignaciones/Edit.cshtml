@@ -1,0 +1,29 @@
+﻿@model Digital_Academy_Fusion.Models.Asignaciones
+
+@{
+    ViewData["Title"] = "Editar Asignación";
+}
+
+<h2 class="text-white">Editar Asignación</h2>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label class="text-white">Nombre Asignación</label>
+        <input asp-for="NombreAsignacion" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label class="text-white">Docente ID</label>
+        <input asp-for="DocenteId" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label class="text-white">Grupo ID</label>
+        <input asp-for="GrupoId" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Guardar Cambios</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Regresar</a>
+</form>

@@ -1,0 +1,29 @@
+﻿@model Digital_Academy_Fusion.Models.Docentes
+
+<h2 class="text-white">Crear Docente</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label class="text-white">Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label class="text-white">Apellido</label>
+        <input asp-for="Apellido" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label class="text-white">Correo</label>
+        <input asp-for="Correo" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label class="text-white">Teléfono</label>
+        <input asp-for="Telefono" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label class="text-white">Escuela</label>
+        <input asp-for="Escuela" class="form-control" />
+    </div>
+
+    <button class="btn btn-success mt-3">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Regresar</a>
+</form>

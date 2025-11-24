@@ -1,0 +1,18 @@
+﻿@model Digital_Academy_Fusion.Models.Docentes
+
+<h2 class="text-white">¿Eliminar este Docente?</h2>
+
+<div class="card bg-dark text-white p-3">
+    <p><strong>ID:</strong> @Model.Id</p>
+    <p><strong>Nombre:</strong> @Model.Nombre</p>
+    <p><strong>Apellido:</strong> @Model.Apellido</p>
+    <p><strong>Correo:</strong> @Model.Correo</p>
+    <p><strong>Teléfono:</strong> @Model.Telefono</p>
+    <p><strong>Escuela:</strong> @Model.Escuela</p>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger mt-3">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Cancelar</a>
+</form>

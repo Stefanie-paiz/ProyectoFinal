@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SysInventarioDeploy</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Tus estilos -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="~/css/blueberry-dark.css" rel="stylesheet" />
+
+    <!-- Íconos -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- Animaciones -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <!-- 🎨 Tema Oscuro Elegante -->
+    <style>
+
+        body {
+            background: #121212;
+            color: white !important;
+        }
+
+        /* NAVBAR SUPERIOR */
+        .navbar {
+            background: #1e1e1e;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .navbar-brand {
+            color: #a29bfe !important;
+            font-weight: bold;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+            .navbar-brand:hover {
+                color: #dcd6ff !important;
+            }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        /* MENÚ LATERAL */
+        .sidenav {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 10;
+            top: 0;
+            left: 0;
+            background-color: #1c1c1c;
+            overflow-x: hidden;
+            transition: 0.4s;
+            padding-top: 60px;
+            border-right: 1px solid #333;
+        }
+
+            .sidenav a {
+                padding: 12px 25px;
+                text-decoration: none;
+                font-size: 18px;
+                color: #f1f1f1;
+                display: block;
+                transition: 0.3s;
+            }
+
+                .sidenav a:hover {
+                    background: #333;
+                    color: #a29bfe;
+                }
+
+            .sidenav .closebtn {
+                position: absolute;
+                top: 15px;
+                right: 20px;
+                font-size: 36px;
+            }
+
+        /* CONTENIDO */
+        .container {
+            margin-top: 25px;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            text-align: center;
+            background: #1e1e1e;
+            color: #bbbbbb;
+            border-top: 1px solid #333;
+        }
+
+        /* MODAL */
+        .modal-content {
+            background: #1e1e1e;
+            color: white;
+            border-radius: 12px;
+            border: 1px solid #444;
+        }
+
+        .btn-close {
+            filter: invert(100%);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU LATERAL -->
+    <div id="mySidenav" class="sidenav">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+        <a href="@Url.Action("Index", "Home")">🏠 Inicio</a>
+        <a href="@Url.Action("Index", "Producto")">📦 Productos</a>
+        <a href="@Url.Action("Index", "ClienteSAPS")">👤 Clientes SAPS</a>
+    </div>
+
+    <!-- BARRA SUPERIOR -->
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="javascript:void(0)" onclick="openNav()">☰ Menú</a>
+
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#notificationModal">
+                            <i class="fas fa-bell" style="color:white;"></i>
+                            <span id="notificationBadge" class="badge bg-danger" style="display:none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO -->
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        &copy; 2024 - SysInventarioDeploy -
+        <a asp-area="" asp-controller="Home" asp-action="Privacy" style="color:#a29bfe;">
+            Privacy
+        </a>
+    </footer>
+
+    <!-- MODAL DE NOTIFICACIONES -->
+    <div class="modal fade custom-fade" id="notificationModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">🔔 Notificaciones</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body" id="notificationMessage">
+                    No tienes notificaciones de momento.
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- LIBRERÍAS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- FUNCIONES DEL MENÚ -->
+    <script>
+        function openNav() {
+            document.getElementById("mySidenav").style.width = "260px";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidenav").style.width = "0";
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

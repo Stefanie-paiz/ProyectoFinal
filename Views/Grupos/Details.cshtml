@@ -1,0 +1,14 @@
+﻿@model Digital_Academy_Fusion.Models.Grupos
+
+<h2 class="text-white">Detalles del Grupo</h2>
+
+<div class="card bg-dark p-3 text-white">
+    <p><strong>ID:</strong> @Model.Id</p>
+    <p><strong>Nombre:</strong> @Model.NombreGrupo</p>
+    <p><strong>Descripción:</strong> @Model.Descripcion</p>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mt-3">Editar</a>
+<a asp-action="Index" class="btn btn-secondary mt-3">Regresar</a>
+
+

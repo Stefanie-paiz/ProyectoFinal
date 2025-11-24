@@ -1,0 +1,17 @@
+﻿@model Digital_Academy_Fusion.Models.Grupos
+
+<h2 class="text-white">¿Eliminar este Grupo?</h2>
+
+<div class="card bg-dark p-3 text-white">
+    <p><strong>ID:</strong> @Model.Id</p>
+    <p><strong>Nombre:</strong> @Model.NombreGrupo</p>
+    <p><strong>Descripción:</strong> @Model.Descripcion</p>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger mt-3">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Cancelar</a>
+</form>
+
+
